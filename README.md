@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📊 Pandas Sales Analysis & Executive Dashboard
+# 📊 Pandas Sales Analysis & Executive Dashboard...
 
 [![CI Pipeline](https://github.com/Rajapakshaminindu/pandas-sales-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/Rajapakshaminindu/pandas-sales-analysis/actions)
 ![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)
@@ -36,7 +36,7 @@ The automated pipeline generates an executive performance dashboard on each run,
 
 ---
 
-## 💡 Executive Insights from Data
+## 💡 Executive Insights from Data***
 
 From the retail transaction dataset, the pipeline identified key business insights:
 - **Top Revenue Driver**: **Laptop** generated **$4,800.00** (~80.6% of total revenue) across 6 units sold.
