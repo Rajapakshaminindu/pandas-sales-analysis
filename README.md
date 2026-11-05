@@ -24,7 +24,7 @@ The automated pipeline generates an executive performance dashboard on each run,
 
 ---
 
-## 🚀 Key Highlights & Features
+## 🚀 <<Key Highlights & Features>>
 
 - **Robust Data Cleaning Pipeline**: Automatically casts data types, handles invalid/missing records, and enforces schema integrity.
 - **KPI Calculation Engine**: Calculates Total Revenue, Average Order Value (AOV), total units sold, top-performing product, and highest-grossing region.
