@@ -14,7 +14,7 @@
 
 ---
 
-## 🌟 Visual Executive Dashboard
+## 🌟 <<Visual Executive Dashboard>>
 
 The automated pipeline generates an executive performance dashboard on each run, capturing revenue breakdown by product, regional market share, and revenue timelines:
 
