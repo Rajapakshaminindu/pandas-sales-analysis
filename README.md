@@ -36,7 +36,7 @@ The automated pipeline generates an executive performance dashboard on each run,
 
 ---
 
-##  Executive Insights from Data***
+##  Executive Insights from Data
 
 From the retail transaction dataset, the pipeline identified key business insights:
 - **Top Revenue Driver**: **Laptop** generated **$4,800.00** (~80.6% of total revenue) across 6 units sold.
