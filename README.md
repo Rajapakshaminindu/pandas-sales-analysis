@@ -129,7 +129,7 @@ Options:
 
 ---
 
-## 🧪 Running Unit Tests
+ 🧪 Running Unit Tests
 
 Run the test suite using `pytest`:
 
