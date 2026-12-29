@@ -4,7 +4,6 @@ Run with: streamlit run app.py
 """
 
 import streamlit as st
-import pandas as pd
 from pathlib import Path
 from src.sales_analyzer import SalesAnalyzer
 from src.visualize import generate_sales_dashboard
@@ -28,7 +27,7 @@ analyzer = SalesAnalyzer()
 if data_source == "Upload CSV":
     uploaded = st.sidebar.file_uploader("Upload sales CSV", type=["csv"])
     if uploaded is not None:
-        raw_df = pd.read_csv(uploaded)
+        raw_df = analyzer.load_data(uploaded)
     else:
         st.info("Please upload a CSV file or switch to sample data.")
         st.stop()

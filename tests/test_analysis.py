@@ -3,6 +3,7 @@ Unit tests for SalesAnalyzer and data pipeline.
 """
 
 import tempfile
+from io import BytesIO
 from pathlib import Path
 import pytest
 import pandas as pd
@@ -23,6 +24,28 @@ def sample_sales_data():
         "date": ["2025-01-01", "2025-01-02", "2025-01-03", "2025-01-04", None],
     }
     return pd.DataFrame(data)
+
+
+@pytest.mark.parametrize("upload", [False, True])
+def test_load_data_strips_headers_only(tmp_path, upload):
+    csv = (
+        b" customer_name , date, quantity\t,unit_price , product ,region\n"
+        b" Alice ,2025-01-01,2,10,USB Cable,North\n"
+    )
+    path = tmp_path / "sales.csv"
+    path.write_bytes(csv)
+    analyzer = SalesAnalyzer(str(path))
+
+    raw = analyzer.load_data(BytesIO(csv)) if upload else analyzer.load_data()
+    assert list(raw.columns) == SalesAnalyzer.REQUIRED_COLUMNS
+    assert raw.loc[0, "customer_name"] == " Alice "
+    assert analyzer.clean_data().loc[0, "total_revenue"] == 20
+
+
+def test_load_data_rejects_ambiguous_headers():
+    analyzer = SalesAnalyzer()
+    with pytest.raises(ValueError, match="quantity"):
+        analyzer.load_data(BytesIO(b"quantity, quantity \n1,2\n"))
 
 
 def test_clean_data_removes_invalid_rows(sample_sales_data):

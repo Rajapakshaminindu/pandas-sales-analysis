@@ -4,7 +4,7 @@ Provides data cleaning, transformation, aggregation, and reporting for retail sa
 """
 
 from pathlib import Path
-from typing import Dict, Any, Tuple, Optional
+from typing import BinaryIO, Dict, Any, Tuple, Optional, Union
 import pandas as pd
 
 
@@ -24,21 +24,27 @@ class SalesAnalyzer:
         self.raw_df: Optional[pd.DataFrame] = None
         self.cleaned_df: Optional[pd.DataFrame] = None
 
-    def load_data(self, file_path: Optional[str] = None) -> pd.DataFrame:
+    def load_data(self, file_path: Optional[Union[str, Path, BinaryIO]] = None) -> pd.DataFrame:
         """
-        Loads CSV dataset into a pandas DataFrame.
+        Load a CSV and trim surrounding whitespace from its column names.
         
         Args:
-            file_path: Path to the CSV file. If None, uses self.data_path.
+            file_path: CSV path or uploaded file. If None, uses self.data_path.
             
         Returns:
             pd.DataFrame: Loaded raw dataset.
         """
-        path = Path(file_path) if file_path else self.data_path
-        if not path or not path.exists():
-            raise FileNotFoundError(f"Dataset not found at: {path}")
+        source = file_path or self.data_path
+        if source is None or (isinstance(source, (str, Path)) and not Path(source).exists()):
+            raise FileNotFoundError(f"Dataset not found at: {source}")
 
-        self.raw_df = pd.read_csv(path)
+        df = pd.read_csv(source)
+        df.columns = df.columns.str.strip()
+        if not df.columns.is_unique:
+            duplicates = df.columns[df.columns.duplicated()].unique()
+            raise ValueError(f"Duplicate column names after trimming whitespace: {', '.join(duplicates)}")
+
+        self.raw_df = df
         return self.raw_df
 
     def clean_data(self, df: Optional[pd.DataFrame] = None) -> pd.DataFrame:
